@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.13.20](https://bitbucket.org/accelbyte/justice-ue4-oss/branches/compare/0.13.20%0D0.13.19) (2026-12-10)
+
+
+### Features
+
+* **identity:** auto-send the running Steam App ID on login, link and token refresh, behind bSendPlatformAppId (AAX-3502) ([69adfa2](https://bitbucket.org/accelbyte/justice-ue4-oss/commits/69adfa219e114d0276136f4e69ee0272c14311d2))
+
 ### [0.13.19](https://bitbucket.org/accelbyte/justice-ue4-oss/branches/compare/0.13.19%0D0.13.18) (2026-12-01)
 
 ### [0.13.18](https://bitbucket.org/accelbyte/justice-ue4-oss/branches/compare/0.13.18%0D0.13.17) (2026-11-16)
