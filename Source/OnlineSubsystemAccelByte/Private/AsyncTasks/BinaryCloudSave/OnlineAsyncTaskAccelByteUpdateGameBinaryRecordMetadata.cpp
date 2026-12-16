@@ -39,7 +39,7 @@ void FOnlineAsyncTaskAccelByteUpdateGameBinaryRecordMetadata::Initialize()
 	if (Key.IsEmpty())
 	{
 		TaskOnlineError = EOnlineErrorResult::RequestFailure;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusBadRequest);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusBadRequest));
 		TaskErrorStr = ONLINE_TASK_ERROR;
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed update game binary record metadata, Key empty!"));
@@ -50,7 +50,7 @@ void FOnlineAsyncTaskAccelByteUpdateGameBinaryRecordMetadata::Initialize()
 	if (!IsDS.IsSet() || !IsDS.GetValue())
 	{
 		TaskOnlineError = EOnlineErrorResult::NotImplemented;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusBadRequest);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusBadRequest));
 		TaskErrorStr = TEXT("request-failed-not-implemented");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to update game binary record metadata, access denied!"));
@@ -64,7 +64,7 @@ void FOnlineAsyncTaskAccelByteUpdateGameBinaryRecordMetadata::Initialize()
 	if (!IdentityInterface.IsValid())
 	{
 		TaskOnlineError = EOnlineErrorResult::MissingInterface;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusBadRequest);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusBadRequest));
 		TaskErrorStr = TEXT("request-failed-missing-interface");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed update game binary record metadata, access denied!"));
@@ -74,7 +74,7 @@ void FOnlineAsyncTaskAccelByteUpdateGameBinaryRecordMetadata::Initialize()
 	if (IdentityInterface->GetLoginStatus(LocalUserNum) != ELoginStatus::LoggedIn)
 	{
 		TaskOnlineError = EOnlineErrorResult::InvalidAuth;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusUnauthorized);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusUnauthorized));
 		TaskErrorStr = ONLINE_TASK_ERROR;
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_PTR_INTERFACE_TRACE_END(TEXT("User not logged in at user index '%d'!"), LocalUserNum);

@@ -43,7 +43,7 @@ void FOnlineAsyncTaskAccelByteReplaceAdminGameRecord::Initialize()
 	if (!IsDS.IsSet() || !IsDS.GetValue())
 	{
 		TaskOnlineError = EOnlineErrorResult::NotImplemented;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusBadRequest);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusBadRequest));
 		TaskErrorStr = TEXT("request-failed-replace-admin-game-record-error");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to replace game record, access denied!"));
@@ -54,7 +54,7 @@ void FOnlineAsyncTaskAccelByteReplaceAdminGameRecord::Initialize()
 	if (!IdentityInterface.IsValid())
 	{
 		TaskOnlineError = EOnlineErrorResult::MissingInterface;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusUnauthorized);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusUnauthorized));
 		TaskErrorStr = TEXT("request-failed-replace-admin-game-record-error");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to replace admin game record, identity interface is invalid!"));
@@ -64,7 +64,7 @@ void FOnlineAsyncTaskAccelByteReplaceAdminGameRecord::Initialize()
 	if (IdentityInterface->GetLoginStatus(LocalUserNum) != ELoginStatus::LoggedIn)
 	{
 		TaskOnlineError = EOnlineErrorResult::AccessDenied;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusUnauthorized);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusUnauthorized));
 		TaskErrorStr = TEXT("request-failed-replace-admin-game-record-error");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to replace admin game record, not logged in!"));

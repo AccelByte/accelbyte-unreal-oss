@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.13.21](https://bitbucket.org/accelbyte/justice-ue4-oss/branches/compare/0.13.21%0D0.13.20) (2026-12-16)
+
+
+### Bug Fixes
+
+* match Printf specifiers to arg types for UE 5.9 format validation (enum class, 64-bit) ([ba94365](https://bitbucket.org/accelbyte/justice-ue4-oss/commits/ba94365e1f47dbe04606e12a73009f65ac8e3430))
+
 ### [0.13.20](https://bitbucket.org/accelbyte/justice-ue4-oss/branches/compare/0.13.20%0D0.13.19) (2026-12-10)
 
 

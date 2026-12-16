@@ -208,7 +208,7 @@ bool FOnlineAuthAccelByte::VerifyAuthToken(const FString& AuthToken, FString& Us
 		else
 		{
 			// Handle invalid VerifyResult
-			UE_LOG_AB(Warning, TEXT("AUTH: (%s) Fail to verify result(%d)."), (IsServer() ? TEXT("DS") : TEXT("CL")), VerifyResult);
+			UE_LOG_AB(Warning, TEXT("AUTH: (%s) Fail to verify result(%d)."), (IsServer() ? TEXT("DS") : TEXT("CL")), static_cast<int32>(VerifyResult));
 		}
 	}
 

@@ -34,7 +34,7 @@ void FOnlineAsyncTaskAccelByteBulkGetUserRecord::Initialize()
 	if (UniqueNetIds.Num() <= 0)
 	{
 		TaskOnlineError = EOnlineErrorResult::RequestFailure;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusBadRequest);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusBadRequest));
 		TaskErrorStr = TEXT("request-failed-get-user-record-error");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to get user record, userId empty!"));
@@ -45,7 +45,7 @@ void FOnlineAsyncTaskAccelByteBulkGetUserRecord::Initialize()
 	if (!IsDS.IsSet() || !IsDS.GetValue())
 	{
 		TaskOnlineError = EOnlineErrorResult::NotImplemented;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusBadRequest);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusBadRequest));
 		TaskErrorStr = TEXT("request-failed-not-implemented");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to get user record, not implemented!"));
@@ -56,7 +56,7 @@ void FOnlineAsyncTaskAccelByteBulkGetUserRecord::Initialize()
 	if (!IdentityInterface.IsValid())
 	{
 		TaskOnlineError = EOnlineErrorResult::MissingInterface;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusBadRequest);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusBadRequest));
 		TaskErrorStr = TEXT("request-failed-missing-interface");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to get user record, missing interface!"));
@@ -66,7 +66,7 @@ void FOnlineAsyncTaskAccelByteBulkGetUserRecord::Initialize()
 	if (IdentityInterface->GetLoginStatus(LocalUserNum) != ELoginStatus::LoggedIn)
 	{
 		TaskOnlineError = EOnlineErrorResult::AccessDenied;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusUnauthorized);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusUnauthorized));
 		TaskErrorStr = TEXT("request-failed-unauthorized");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_PTR_INTERFACE_TRACE_END(TEXT("Server not authorized'!"));

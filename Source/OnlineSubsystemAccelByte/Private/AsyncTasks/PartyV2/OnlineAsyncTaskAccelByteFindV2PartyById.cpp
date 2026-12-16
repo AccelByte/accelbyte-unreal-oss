@@ -82,7 +82,7 @@ void FOnlineAsyncTaskAccelByteFindV2PartyById::Initialize()
 	else
 	{
 		TaskOnlineError = EOnlineErrorResult::NotImplemented;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusBadRequest);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusBadRequest));
 		TaskErrorStr = TEXT("request-failed-not-implemented");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to get user record, access denied!"));

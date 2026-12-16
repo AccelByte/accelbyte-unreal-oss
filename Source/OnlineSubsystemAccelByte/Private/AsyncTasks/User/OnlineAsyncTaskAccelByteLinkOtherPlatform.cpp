@@ -85,7 +85,7 @@ void FOnlineAsyncTaskAccelByteLinkOtherPlatform::HandleError(int32 Code, const F
 {
 	AB_OSS_ASYNC_TASK_TRACE_BEGIN(TEXT("HandleError")); 	 
 	
-	const FString ErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::InvalidRequest);
+	const FString ErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::InvalidRequest));
 	OnlineError =  ONLINE_ERROR(EOnlineErrorResult::RequestFailure, ErrorCode, FText::FromString(Message)); 
 	const FString ErrorMessage = FString::Printf(TEXT("Error Code: %d; Error Message: %s"), Code, *Message);
 	UE_LOG_AB(Warning, TEXT("Failed to link account to the AccelByte backend! %s), "), *ErrorMessage);

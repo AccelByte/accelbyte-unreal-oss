@@ -39,7 +39,7 @@ void FOnlineAsyncTaskAccelByteGetUserRecord::Initialize()
 	if (!IsDS.IsSet())
 	{
 		TaskOnlineError = EOnlineErrorResult::NotImplemented;
-		TaskErrorCode = FString::Printf(TEXT("%d"), AccelByte::ErrorCodes::StatusBadRequest);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(AccelByte::ErrorCodes::StatusBadRequest));
 		TaskErrorStr = TEXT("request-failed-get-user-record-error");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to get user record, not implemented"));
@@ -50,7 +50,7 @@ void FOnlineAsyncTaskAccelByteGetUserRecord::Initialize()
 	if (!IdentityInterface.IsValid())
 	{
 		TaskOnlineError = EOnlineErrorResult::MissingInterface;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusBadRequest);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusBadRequest));
 		TaskErrorStr = TEXT("request-failed-get-user-record-error");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to get user record, identity interface is invalid!"));
@@ -61,7 +61,7 @@ void FOnlineAsyncTaskAccelByteGetUserRecord::Initialize()
 	if (LoginStatus != ELoginStatus::LoggedIn)
 	{
 		TaskOnlineError = EOnlineErrorResult::InvalidAuth;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusUnauthorized);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusUnauthorized));
 		TaskErrorStr = TEXT("request-failed-get-user-record-error");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to get user record, not logged in!"));
@@ -100,7 +100,7 @@ void FOnlineAsyncTaskAccelByteGetUserRecord::Initialize()
 			if (!UserId.IsValid())
 			{
 				TaskOnlineError = EOnlineErrorResult::InvalidUser;
-				TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusUnauthorized);
+				TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusUnauthorized));
 				TaskErrorStr = TEXT("request-failed-get-user-record-error");
 				CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 				AB_OSS_PTR_INTERFACE_TRACE_END(TEXT("User is not found at user index '%d'!"), LocalUserNum);
@@ -114,7 +114,7 @@ void FOnlineAsyncTaskAccelByteGetUserRecord::Initialize()
 			else
 			{
 				TaskOnlineError = EOnlineErrorResult::RequestFailure;
-				TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusUnauthorized);
+				TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusUnauthorized));
 				TaskErrorStr = TEXT("request-failed-get-user-record-error");
 				CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 				AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Game client can't get another user's private records!"));

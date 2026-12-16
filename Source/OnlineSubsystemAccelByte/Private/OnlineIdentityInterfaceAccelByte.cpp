@@ -118,7 +118,7 @@ bool FOnlineIdentityAccelByte::Login(int32 LocalUserNum, const FOnlineAccountCre
 		TriggerOnLoginChangedDelegates(LocalUserNum);
 		TriggerOnLoginCompleteDelegates(LocalUserNum, false, FUniqueNetIdAccelByteUser::Invalid().Get(), ErrorStr);
 		FErrorOAuthInfo ErrorOAuthInfo { (int32)ErrorCodes::InvalidRequest, ErrorStr,
-		FString::Printf(TEXT("%d"), ErrorCodes::InvalidRequest), ErrorStr };
+		FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::InvalidRequest)), ErrorStr };
 		TriggerOnLoginWithOAuthErrorCompleteDelegates(LocalUserNum, false, FUniqueNetIdAccelByteUser::Invalid().Get(), ErrorOAuthInfo);
 		TriggerAccelByteOnLoginCompleteDelegates(LocalUserNum, false, FUniqueNetIdAccelByteUser::Invalid().Get(), ONLINE_ERROR_ACCELBYTE(ErrorStr));
 		return false;
@@ -168,7 +168,7 @@ bool FOnlineIdentityAccelByte::Login(int32 LocalUserNum, const FOnlineAccountCre
 		TriggerOnLoginChangedDelegates(LocalUserNum);
 		TriggerOnLoginCompleteDelegates(LocalUserNum, true, *LocalUserId, ErrorStr);
 		FErrorOAuthInfo ErrorOAuthInfo { (int32)ErrorCodes::InvalidRequest, ErrorStr,
-			FString::Printf(TEXT("%d"), ErrorCodes::InvalidRequest), ErrorStr };
+			FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::InvalidRequest)), ErrorStr };
 		TriggerOnLoginWithOAuthErrorCompleteDelegates(LocalUserNum, false, *LocalUserId, ErrorOAuthInfo);
 		TriggerAccelByteOnLoginCompleteDelegates(LocalUserNum, false, *LocalUserId, ONLINE_ERROR_ACCELBYTE(ErrorStr));
 		return false;

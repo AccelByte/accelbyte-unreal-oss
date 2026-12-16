@@ -408,7 +408,7 @@ void FAuthHandlerComponentAccelByte::NotifyHandshakeBegin()
 		}
 		else
 		{
-			UE_LOG_AB(Warning, TEXT("AUTH HANDLER: NotifyHandshakeBegin: (%s) state(%d) is wrong."), ((Handler->Mode == Handler::Mode::Server) ? TEXT("DS") : TEXT("CL")), State);
+			UE_LOG_AB(Warning, TEXT("AUTH HANDLER: NotifyHandshakeBegin: (%s) state(%d) is wrong."), ((Handler->Mode == Handler::Mode::Server) ? TEXT("DS") : TEXT("CL")), static_cast<int32>(State));
 		}
 	}
 }

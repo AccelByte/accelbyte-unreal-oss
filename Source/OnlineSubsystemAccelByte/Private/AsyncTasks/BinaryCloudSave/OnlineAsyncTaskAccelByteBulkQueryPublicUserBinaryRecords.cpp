@@ -40,7 +40,7 @@ void FOnlineAsyncTaskAccelByteBulkQueryPublicUserBinaryRecords::Initialize()
 	if (TargetUserId.IsEmpty())
 	{
 		TaskOnlineError = EOnlineErrorResult::RequestFailure;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusBadRequest);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusBadRequest));
 		TaskErrorStr = ONLINE_TASK_ERROR;
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to get public user binary record, TargetUserId empty!"));
@@ -54,7 +54,7 @@ void FOnlineAsyncTaskAccelByteBulkQueryPublicUserBinaryRecords::Initialize()
 	if (!IsDS.IsSet() || IsDS.GetValue())
 	{
 		TaskOnlineError = EOnlineErrorResult::NotImplemented;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusBadRequest);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusBadRequest));
 		TaskErrorStr = TEXT("request-failed-not-implemented");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to query public user binary record, access denied!"));
@@ -65,7 +65,7 @@ void FOnlineAsyncTaskAccelByteBulkQueryPublicUserBinaryRecords::Initialize()
 	if (!IdentityInterface.IsValid())
 	{
 		TaskOnlineError = EOnlineErrorResult::MissingInterface;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusBadRequest);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusBadRequest));
 		TaskErrorStr = TEXT("request-failed-missing-interface");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to query public user binary record, access denied!"));
@@ -75,7 +75,7 @@ void FOnlineAsyncTaskAccelByteBulkQueryPublicUserBinaryRecords::Initialize()
 	if (IdentityInterface->GetLoginStatus(LocalUserNum) != ELoginStatus::LoggedIn)
 	{
 		TaskOnlineError = EOnlineErrorResult::InvalidAuth;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusUnauthorized);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusUnauthorized));
 		TaskErrorStr = ONLINE_TASK_ERROR;
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_PTR_INTERFACE_TRACE_END(TEXT("User not logged in at user index '%d'!"), LocalUserNum);
@@ -85,7 +85,7 @@ void FOnlineAsyncTaskAccelByteBulkQueryPublicUserBinaryRecords::Initialize()
 	if (!UserId.IsValid())
 	{
 		TaskOnlineError = EOnlineErrorResult::InvalidUser;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusUnauthorized);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusUnauthorized));
 		TaskErrorStr = ONLINE_TASK_ERROR;
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_PTR_INTERFACE_TRACE_END(TEXT("User is not found at user index '%d'!"), LocalUserNum);

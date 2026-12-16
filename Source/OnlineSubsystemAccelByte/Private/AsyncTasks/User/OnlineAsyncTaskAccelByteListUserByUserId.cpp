@@ -34,7 +34,7 @@ void FOnlineAsyncTaskAccelByteListUserByUserId::Initialize()
 	const FOnlineIdentityAccelBytePtr IdentityInterface = StaticCastSharedPtr<FOnlineIdentityAccelByte>(SubsystemPin->GetIdentityInterface());
 	if (!IdentityInterface.IsValid())
 	{
-		FString ErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::InvalidRequest);
+		FString ErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::InvalidRequest));
 		FText ErrorMessage = FText::FromString(TEXT("request-failed-list-users-by-user-id-error-invalid-identity-interface"));
 		OnlineError =  ONLINE_ERROR(EOnlineErrorResult::InvalidCreds, ErrorCode, ErrorMessage); 
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
@@ -45,7 +45,7 @@ void FOnlineAsyncTaskAccelByteListUserByUserId::Initialize()
 	const ELoginStatus::Type LoginStatus = IdentityInterface->GetLoginStatus(LocalUserNum);
 	if (LoginStatus != ELoginStatus::LoggedIn)
 	{
-		FString ErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusUnauthorized);
+		FString ErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusUnauthorized));
 		FText ErrorMessage = FText::FromString(TEXT("request-failed-list-users-by-user-id-error-user-not-login"));
 		OnlineError =  ONLINE_ERROR(EOnlineErrorResult::InvalidResults, ErrorCode, ErrorMessage); 
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
@@ -65,7 +65,7 @@ void FOnlineAsyncTaskAccelByteListUserByUserId::Initialize()
 	}
 	else
 	{
-		FString ErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusUnauthorized);
+		FString ErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusUnauthorized));
 		FText ErrorMessage = FText::FromString(TEXT("request-failed-list-users-by-user-id-error-not-dedicated-server"));
 		OnlineError =  ONLINE_ERROR(EOnlineErrorResult::InvalidResults, ErrorCode,  ErrorMessage); 	 
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);

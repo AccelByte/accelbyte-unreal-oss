@@ -213,7 +213,7 @@ void FOnlineAsyncTaskAccelByteStartV2Matchmaking::CreateMatchTicket()
 		if(SearchHandle->GetSearchStorage()->Values.Num() > 4)
 		{
 			const FString ErrorMsg = TEXT("Storage cannot have more than 4 items"); 
-			UE_LOG_AB(Warning, TEXT("Failed to start matchmaking as the call to create a ticket failed! Error code: %d; Error message: %s"), ErrorCodes::InvalidRequest, *ErrorMsg);
+			UE_LOG_AB(Warning, TEXT("Failed to start matchmaking as the call to create a ticket failed! Error code: %d; Error message: %s"), static_cast<int32>(ErrorCodes::InvalidRequest), *ErrorMsg);
 			OnlineError = ONLINE_ERROR(EOnlineErrorResult::InvalidParams, FString::FromInt(static_cast<int32>(ErrorCodes::InvalidRequest)), FText::FromString(ErrorMsg));
 			CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 

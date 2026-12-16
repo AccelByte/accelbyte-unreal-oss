@@ -37,7 +37,7 @@ void FOnlineAsyncTaskAccelByteDeleteUserRecord::Initialize()
 	if (!IsDS.IsSet())
 	{
 		TaskOnlineError = EOnlineErrorResult::NotImplemented;
-		TaskErrorCode = FString::Printf(TEXT("%d"), AccelByte::ErrorCodes::StatusBadRequest);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(AccelByte::ErrorCodes::StatusBadRequest));
 		TaskErrorStr = TEXT("request-failed-delete-user-record-error");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to get user record, not implemented"));
@@ -48,7 +48,7 @@ void FOnlineAsyncTaskAccelByteDeleteUserRecord::Initialize()
 	if (!IdentityInterface.IsValid())
 	{
 		TaskOnlineError = EOnlineErrorResult::MissingInterface;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusBadRequest);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusBadRequest));
 		TaskErrorStr = TEXT("request-failed-delete-user-record-error");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to delete user record, identity interface is invalid!"));
@@ -58,7 +58,7 @@ void FOnlineAsyncTaskAccelByteDeleteUserRecord::Initialize()
 	if (IdentityInterface->GetLoginStatus(LocalUserNum) != ELoginStatus::LoggedIn)
 	{
 		TaskOnlineError = EOnlineErrorResult::AccessDenied;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusUnauthorized);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusUnauthorized));
 		TaskErrorStr = TEXT("request-failed-delete-user-record-error");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to delete user record, not logged in!"));
@@ -75,7 +75,7 @@ void FOnlineAsyncTaskAccelByteDeleteUserRecord::Initialize()
 		if (TargetUserId.IsEmpty() || TargetUserId == ACCELBYTE_INVALID_ID_VALUE)
 		{
 			TaskOnlineError = EOnlineErrorResult::InvalidParams;
-			TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::InvalidRequest);
+			TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::InvalidRequest));
 			TaskErrorStr = TEXT("request-failed-delete-user-record-error");
 			CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 			AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to delete user record, targetUserId is invalid!"));
@@ -89,7 +89,7 @@ void FOnlineAsyncTaskAccelByteDeleteUserRecord::Initialize()
 		if (UserId->GetAccelByteId() != TargetUserId)
 		{
 			TaskOnlineError = EOnlineErrorResult::NotImplemented;
-			TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusBadRequest);
+			TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusBadRequest));
 			TaskErrorStr = TEXT("request-failed-delete-user-record-error");
 			CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 			AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to delete user record, targetUserId is not the player!"));

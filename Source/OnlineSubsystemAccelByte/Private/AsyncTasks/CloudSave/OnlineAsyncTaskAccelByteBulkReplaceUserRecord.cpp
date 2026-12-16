@@ -31,7 +31,7 @@ void FOnlineAsyncTaskAccelByteBulkReplaceUserRecord::Initialize()
 	if (!IsDS.IsSet() || !IsDS.GetValue())
 	{
 		TaskOnlineError = EOnlineErrorResult::NotImplemented;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusBadRequest);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusBadRequest));
 		TaskErrorStr = TEXT("request-failed-replace-user-record-error");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to replace user record, access denied!"));
@@ -41,7 +41,7 @@ void FOnlineAsyncTaskAccelByteBulkReplaceUserRecord::Initialize()
 	if (Request.Num() <= 0)
 	{
 		TaskOnlineError = EOnlineErrorResult::InvalidParams;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::StatusBadRequest);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::StatusBadRequest));
 		TaskErrorStr = TEXT("request-failed-replace-user-record-error");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to replace user record, request empty!"));
@@ -51,7 +51,7 @@ void FOnlineAsyncTaskAccelByteBulkReplaceUserRecord::Initialize()
 	if (Request.Num() > MaxUserIdsLimit)
 	{
 		TaskOnlineError = EOnlineErrorResult::InvalidParams;
-		TaskErrorCode = FString::Printf(TEXT("%d"), ErrorCodes::InvalidRequest);
+		TaskErrorCode = FString::Printf(TEXT("%d"), static_cast<int32>(ErrorCodes::InvalidRequest));
 		TaskErrorStr = TEXT("request-failed-replace-user-record-error");
 		CompleteTask(EAccelByteAsyncTaskCompleteState::RequestFailed);
 		AB_OSS_ASYNC_TASK_TRACE_END_VERBOSITY(Warning, TEXT("Failed to replace user record, request exceed limit!"));
