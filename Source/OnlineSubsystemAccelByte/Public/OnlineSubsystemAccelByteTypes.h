@@ -297,7 +297,7 @@ public:
 PACKAGE_SCOPE:
 	/**
 	 * @brief Attempts to convert an UniqueNetId object to an AccelByte Resource UniqueNetId instance.
-	 * Guarded by a check call that will crash if an improper ID is attempted to be casted.
+	 * Returns an Invalid ID reference if the type does not match; it does not crash.
 	 *
 	 * @param InNetId The UniqueNetId object that will be converted to AccelByte Resource UniqueNetId instance.
 	 * 
@@ -307,7 +307,7 @@ PACKAGE_SCOPE:
 
 	/**
 	 * @brief Attempts to convert a shared reference of UniqueNetId object to an AccelByte Resource UniqueNetId instance. 
-	 * Guarded by a check call that will crash if an improper ID is attempted to be casted.
+	 * Returns an Invalid ID reference if the type does not match; it does not crash.
 	 *
 	 * @param InNetIdRef The shared reference of UniqueNetId object that will be converted to AccelByte Resource UniqueNetId instance.
 	 * 
@@ -567,7 +567,7 @@ PACKAGE_SCOPE:
 	
 	/**
 	 * @brief Attempts to convert an UniqueNetId object to an AccelByte User UniqueNetId instance. 
-	 * Guarded by a check call that will crash if an improper ID is attempted to be casted.
+	 * Returns an Invalid ID reference if the type does not match; it does not crash.
 	 *
 	 * @param InNetId The UniqueNetId object that will be converted to AccelByte User UniqueNetId instance.
 	 *
@@ -577,7 +577,7 @@ PACKAGE_SCOPE:
 
 	/**
 	 * @brief Attempts to convert a shared reference of UniqueNetId object to an AccelByte User UniqueNetId instance.
-	 * Guarded by a check call that will will crash if an improper ID is attempted to be casted.
+	 * Returns an Invalid ID reference if the type does not match; it does not crash.
 	 * 
 	 * @param InNetIdRef The shared reference of UniqueNetId object that will be converted to AccelByte User UniqueNetId instance.
 	 *

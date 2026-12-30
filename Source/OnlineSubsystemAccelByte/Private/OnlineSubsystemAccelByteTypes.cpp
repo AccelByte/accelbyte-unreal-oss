@@ -152,7 +152,15 @@ FUniqueNetIdAccelByteResourceRef FUniqueNetIdAccelByteResource::Invalid()
 
 FUniqueNetIdAccelByteResourcePtr FUniqueNetIdAccelByteResource::TryCast(FUniqueNetId const& InNetId)
 {
-	return TryCast(InNetId.AsShared());
+	// Do NOT call InNetId.AsShared() here: if the caller passes a net id that is not owned by a
+	// TSharedPtr (stack/temporary/raw), AsShared() dereferences a null shared referencer and
+	// crashes (SIGSEGV in Shipping). Validate the type, then rebuild from the string form instead.
+	// Unlike the shared-ref overload this returns a NEW instance (equal by value, not pointer-identical).
+	if (InNetId.GetType() != ACCELBYTE_RESOURCE_ID_TYPE)
+	{
+		return nullptr;
+	}
+	return Create(InNetId.ToString());
 }
 
 FUniqueNetIdAccelByteResourcePtr FUniqueNetIdAccelByteResource::TryCast(FUniqueNetIdRef const& InNetIdRef)
@@ -189,7 +197,9 @@ bool FUniqueNetIdAccelByteResource::IsValid() const
 
 FUniqueNetIdAccelByteResourceRef FUniqueNetIdAccelByteResource::CastChecked(FUniqueNetId const& InNetId)
 {
-	return CastChecked(InNetId.AsShared());
+	// Route through the AsShared()-free TryCast so a non-shared net id can never crash here.
+	FUniqueNetIdAccelByteResourcePtr ResourcePtr = TryCast(InNetId);
+	return ResourcePtr.IsValid() ? ResourcePtr.ToSharedRef() : Invalid();
 }
 
 FUniqueNetIdAccelByteResourceRef FUniqueNetIdAccelByteResource::CastChecked(FUniqueNetIdRef const& InNetIdRef)
@@ -321,7 +331,17 @@ FUniqueNetIdAccelByteUserRef FUniqueNetIdAccelByteUser::Invalid()
 
 FUniqueNetIdAccelByteUserPtr FUniqueNetIdAccelByteUser::TryCast(FUniqueNetId const& InNetId)
 {
-	return TryCast(InNetId.AsShared());
+	// Do NOT call InNetId.AsShared() here: if the caller passes a net id that is not owned by a
+	// TSharedPtr (stack/temporary/raw), AsShared() dereferences a null shared referencer and
+	// crashes (SIGSEGV in Shipping). Validate the type, then rebuild from the string form: the
+	// Create(FString) factory decodes both a raw AccelByte id and a Base64 composite (preserving
+	// platform info). Unlike the shared-ref overload this returns a NEW instance (equal by
+	// value/hash, not pointer-identical to InNetId).
+	if (InNetId.GetType() != ACCELBYTE_USER_ID_TYPE)
+	{
+		return nullptr;
+	}
+	return Create(InNetId.ToString());
 }
 
 FUniqueNetIdAccelByteUserPtr FUniqueNetIdAccelByteUser::TryCast(FUniqueNetIdRef const& InNetIdRef)
@@ -348,7 +368,9 @@ FUniqueNetIdAccelByteUserRef FUniqueNetIdAccelByteUser::Cast(FUniqueNetId const&
 
 FUniqueNetIdAccelByteUserRef FUniqueNetIdAccelByteUser::CastChecked(FUniqueNetId const& InNetId)
 {
-	return CastChecked(InNetId.AsShared());
+	// Route through the AsShared()-free TryCast so a non-shared net id can never crash here.
+	FUniqueNetIdAccelByteUserPtr UserPtr = TryCast(InNetId);
+	return UserPtr.IsValid() ? UserPtr.ToSharedRef() : Invalid();
 }
 
 FUniqueNetIdAccelByteUserRef FUniqueNetIdAccelByteUser::CastChecked(FUniqueNetIdRef const& InNetIdRef)

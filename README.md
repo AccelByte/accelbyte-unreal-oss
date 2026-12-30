@@ -17,6 +17,7 @@ recent [release](https://github.com/AccelByte/accelbyte-unreal-oss/releases).
 | 5.6           | `0.13.10` – latest                           |
 | 5.7           | `0.13.10` – latest (Beta until `0.13.14`)    |
 | 5.8           | `0.13.14` – latest                           |
+| 5.9           | `0.13.21` – latest                           |
 
 Releases before `0.13.10` did not declare supported engine versions in this README.
 

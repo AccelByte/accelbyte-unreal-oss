@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.13.22](https://bitbucket.org/accelbyte/justice-ue4-oss/branches/compare/0.13.22%0D0.13.21) (2026-12-30)
+
+
+### Bug Fixes
+
+* add Android to the plugin platform allow list (AAX-4338) ([7441640](https://bitbucket.org/accelbyte/justice-ue4-oss/commits/744164097be8189b21034af6cb32fdb0e5b4b16c))
+* **types:** avoid AsShared() segfault in FUniqueNetIdAccelByte cast overloads (ASP-13340) ([3dc2947](https://bitbucket.org/accelbyte/justice-ue4-oss/commits/3dc2947f54dd0b8b3d1cc04deeb86405fc3a1b54))
+
+
+### Documentations
+
+* **readme:** add UE 5.9 to the supported engine matrix (AAX-3466) ([9607553](https://bitbucket.org/accelbyte/justice-ue4-oss/commits/96075539e4b5e650612b2f0f9c6604e12f4dfa54))
+
 ### [0.13.21](https://bitbucket.org/accelbyte/justice-ue4-oss/branches/compare/0.13.21%0D0.13.20) (2026-12-16)
 
 
